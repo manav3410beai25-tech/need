@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionEase | Premium Eyewear</title>
+  <meta name="description" content="VisionEase - Spectacles, smart lenses, and the human eye.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon copy.png">
+  <style>
+    /* ===== LANDING PAGE REDESIGN STYLES ===== */
+
+    /* --- NAV RESET for Landing --- */
+    .nav {
+      mix-blend-mode: normal;
+      background: transparent;
+      transition: background 0.5s ease;
+    }
+    .nav.scrolled {
+      background: rgba(10, 10, 18, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ===== NEW HERO - ASYMMETRIC SPLIT ===== */
+    .lp-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      background: #0a0a12;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Ghost watermark text */
+    .lp-hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-anton);
+      font-size: 28vw;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    /* Left panel – text */
+    .lp-hero-left {
+      position: relative;
+      z-index: 10;
+      flex: 0 0 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 56px 80px 56px;
+    }
+
+    .lp-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-jakarta);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: slideUp 0.8s var(--ease) 0.3s forwards;
+    }
+    .lp-hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .lp-hero-title {
+      font-family: var(--font-anton);
+      font-size: clamp(3.5rem, 7vw, 8rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: slideUp 0.9s var(--ease) 0.5s forwards;
+    }
+
+    .lp-hero-title .accent {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--sage);
+    }
+    .lp-hero-title .accent-solid {
+      color: var(--soft-blue);
+    }
+
+    .lp-hero-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.5);
+      max-width: 360px;
+      margin-bottom: 48px;
+      font-weight: 300;
+      opacity: 0;
+      animation: slideUp 0.9s var(--ease) 0.7s forwards;
+    }
+
+    .lp-hero-ctas {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: slideUp 0.9s var(--ease) 0.9s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      color: #0a0a12;
+      font-family: var(--font-anton);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 16px 32px;
+      border-radius: 999px;
+      transition: all 0.4s var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--soft-blue);
+      transform: translateX(4px);
+    }
+    .btn-primary .btn-arrow {
+      width: 20px;
+      height: 20px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s var(--ease);
+    }
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 4px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-ghost:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* Stats strip */
+    .lp-hero-stats {
+      position: absolute;
+      bottom: 48px;
+      left: 56px;
+      display: flex;
+      gap: 48px;
+      z-index: 10;
+      opacity: 0;
+      animation: slideUp 0.9s var(--ease) 1.1s forwards;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-num {
+      font-family: var(--font-anton);
+      font-size: 2rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Right panel – image collage */
+    .lp-hero-right {
+      flex: 0 0 50%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Accent color block behind image */
+    .lp-hero-right::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80%;
+      height: 60%;
+      background: linear-gradient(135deg, #1a2a3a 0%, #0d1f2d 100%);
+      z-index: 0;
+    }
+
+    .lp-hero-img-main {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 105%;
+      width: auto;
+      max-width: none;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 5;
+      filter: drop-shadow(-40px 0 80px rgba(0,0,0,0.8));
+      animation: heroImgIn 1.2s var(--ease) 0.4s both;
+    }
+
+    @keyframes heroImgIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(40px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* Small floating product cards */
+    .lp-float-card {
+      position: absolute;
+      z-index: 20;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .lp-float-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .lp-float-card-title {
+      font-family: var(--font-jakarta);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .lp-float-card-sub {
+      font-size: 10px;
+      color: var(--sage);
+      margin-top: 2px;
+    }
+    .lp-float-card-price {
+      font-family: var(--font-anton);
+      font-size: 1.2rem;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .lp-float-card.card-1 {
+      top: 18%;
+      left: 4%;
+      animation-delay: 0s;
+    }
+    .lp-float-card.card-2 {
+      top: 30%;
+      right: 4%;
+      animation-delay: 2s;
+    }
+    .lp-float-card.card-3 {
+      bottom: 22%;
+      right: 6%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Badge dot */
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+    }
+
+    /* Vertical scroll indicator */
+    .lp-scroll-hint {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 20;
+    }
+    .lp-scroll-hint-text {
+      writing-mode: vertical-rl;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .lp-scroll-hint-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { height: 0; opacity: 1; }
+      100% { height: 60px; opacity: 0; }
+    }
+
+    /* ===== INFINITE TICKER ===== */
+    .lp-ticker {
+      background: #0a0a12;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: tickerScroll 25s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 32px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+
+    .ticker-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease), filter 0.4s var(--ease);
+      filter: grayscale(30%);
+    }
+    .ticker-item:hover .ticker-img {
+      transform: scale(1.15) rotate(-3deg);
+      filter: grayscale(0%);
+    }
+
+    .ticker-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .ticker-name {
+      font-family: var(--font-anton);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #fff;
+    }
+    .ticker-cat {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* ===== PRODUCT SHOWCASE SECTION ===== */
+    .lp-showcase {
+      background: #0e0e1a;
+      padding: 120px 56px;
+    }
+
+    .lp-showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+
+    .lp-showcase-title {
+      font-family: var(--font-anton);
+      font-size: clamp(3rem, 6vw, 7rem);
+      color: #fff;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .lp-showcase-title span {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+    }
+
+    .lp-showcase-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-anton);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 4px;
+      transition: color 0.3s, gap 0.3s;
+    }
+    .lp-showcase-link:hover {
+      color: #fff;
+      gap: 20px;
+    }
+
+    /* Two big featured cards side by side */
+    .lp-showcase-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: auto;
+      gap: 24px;
+    }
+
+    .lp-feat-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1a1a2e;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .lp-feat-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .lp-feat-card:nth-child(2) {
+      transition-delay: 0.15s;
+    }
+
+    .lp-feat-card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+      display: block;
+    }
+    .lp-feat-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .lp-feat-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      z-index: 2;
+    }
+
+    .lp-feat-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .lp-feat-card-cat {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .lp-feat-card-name {
+      font-family: var(--font-anton);
+      font-size: 2rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .lp-feat-card-price {
+      font-family: var(--font-jakob);
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+    }
+
+    .lp-feat-card-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      transition: background 0.3s, transform 0.3s;
+      flex-shrink: 0;
+    }
+    .lp-feat-card:hover .lp-feat-card-btn {
+      background: #fff;
+      color: #0a0a12;
+      transform: rotate(45deg);
+    }
+
+    /* Right column: small grid of 3 mini cards */
+    .lp-mini-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .lp-mini-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1a2e;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      display: flex;
+      gap: 0;
+    }
+    .lp-mini-card.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .lp-mini-card:nth-child(1) { transition-delay: 0.1s; }
+    .lp-mini-card:nth-child(2) { transition-delay: 0.25s; }
+    .lp-mini-card:nth-child(3) { transition-delay: 0.4s; }
+
+    .lp-mini-card img {
+      width: 130px;
+      min-width: 130px;
+      height: 120px;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+    .lp-mini-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .lp-mini-card-info {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .lp-mini-card-cat {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .lp-mini-card-name {
+      font-family: var(--font-anton);
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .lp-mini-card-price {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .lp-mini-card-arrow {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .lp-mini-card:hover .lp-mini-card-arrow {
+      background: #fff;
+      color: #0a0a12;
+    }
+
+    /* ===== MARQUEE TEXT DIVIDER ===== */
+    .lp-marquee {
+      background: var(--soft-blue);
+      padding: 22px 0;
+      overflow: hidden;
+    }
+    .lp-marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: tickerScroll 18s linear infinite;
+    }
+    .lp-marquee-item {
+      font-family: var(--font-anton);
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0a0a12;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .lp-marquee-item::after {
+      content: '✦';
+      opacity: 0.4;
+    }
+
+    /* ===== FEATURED ASYMMETRIC (updated for dark) ===== */
+    .featured {
+      background: #0e0e1a;
+      color: var(--white);
+    }
+    .feat-left img {
+      filter: none;
+    }
+
+    /* ===== CAPABILITIES (dark) ===== */
+    .capabilities {
+      background: #0a0a12;
+    }
+    .cap-title { color: rgba(255,255,255,0.85); }
+    .cap-list li { color: rgba(255,255,255,0.8); }
+    .cap-list li::before { background: rgba(255,255,255,0.3); }
+    .cap-label { color: rgba(255,255,255,0.3); }
+
+    /* ===== TESTIMONIAL (existing works fine) ===== */
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .lp-hero { flex-direction: column; height: auto; }
+      .lp-hero-left { flex: none; padding: 120px 28px 40px; }
+      .lp-hero-right { flex: none; height: 50vh; }
+      .lp-hero-stats { left: 28px; bottom: 20px; }
+      .lp-showcase { padding: 80px 24px; }
+      .lp-showcase-grid { grid-template-columns: 1fr; }
+      .lp-feat-card img { height: 280px; }
+      .lp-float-card { display: none; }
+      .lp-scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-logo"><a href="index.html">VISIONEASE</a></div>
+    <div class="nav-links">
+      <a href="index.html">Works</a>
+      <a href="spectacles.html">Spectacles</a>
+      <a href="lenses.html">Lenses</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="cart.html" class="nav-btn" style="border:none;">CART (0)</a>
+      <a href="login.html" class="nav-btn">LOGIN</a>
+      <a href="signup.html" class="nav-btn" style="background:var(--white); color:var(--navy);">SIGNUP</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="lp-hero">
+
+    <!-- Ghost watermark -->
+    <div class="lp-hero-watermark">VE</div>
+
+    <!-- Scroll hint -->
+    <div class="lp-scroll-hint">
+      <span class="lp-scroll-hint-text">Scroll</span>
+      <div class="lp-scroll-hint-line"></div>
+    </div>
+
+    <!-- Left: text -->
+    <div class="lp-hero-left">
+      <span class="lp-hero-eyebrow">Premium Eyewear 2026</span>
+      <h1 class="lp-hero-title">
+        BEYOND<br>
+        <span class="accent">HUMAN</span><br>
+        <span class="accent-solid">VISION.</span>
+      </h1>
+      <p class="lp-hero-desc">
+        Precision-crafted spectacles and augmented smart lenses — engineered where art meets optical science.
+      </p>
+      <div class="lp-hero-ctas">
+        <a href="spectacles.html" class="btn-primary">
+          SHOP NOW
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="lenses.html" class="btn-ghost">
+          EXPLORE LENSES →
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: image collage -->
+    <div class="lp-hero-right">
+      <img src="images copy/specs3.jpg" alt="Featured Spectacles" class="lp-hero-img-main">
+
+      <!-- Floating product cards -->
+      <div class="lp-float-card card-1">
+        <img src="images copy/specs1.jpg" alt="Aura Frames">
+        <div>
+          <div class="lp-float-card-title">Aura Frames</div>
+          <div class="lp-float-card-sub">Spectacles</div>
+          <div class="lp-float-card-price">$120</div>
+        </div>
+      </div>
+
+      <div class="lp-float-card card-2">
+        <div class="badge-dot"></div>
+        <div>
+          <div class="lp-float-card-title">New Arrival</div>
+          <div class="lp-float-card-sub">Smart Lenses AX9</div>
+        </div>
+      </div>
+
+      <div class="lp-float-card card-3">
+        <img src="images copy/lens1.jpg" alt="Focus Lens">
+        <div>
+          <div class="lp-float-card-title">Focus Lenses</div>
+          <div class="lp-float-card-sub">AR Smart Contact</div>
+          <div class="lp-float-card-price">$299</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats strip (inside left) -->
+    <div class="lp-hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Products</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50K</span>
+        <span class="stat-label">Happy Customers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Avg. Rating</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== INFINITE PRODUCT TICKER ===== -->
+  <div class="lp-ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- Set A -->
+      <div class="ticker-item">
+        <img src="images copy/specs1.jpg" alt="Aura Frames" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">AURA FRAMES</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens1.jpg" alt="Focus Lens" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">FOCUS LENS</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs2.jpg" alt="Onyx Series" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">ONYX SERIES</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens2.jpg" alt="Bionic Vision" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">BIONIC VISION</span><span class="ticker-cat">Implants</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs3.jpg" alt="Classic Aviator" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">CLASSIC AVIATOR</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens3.jpg" alt="Night Vision" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">NIGHT VISION</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs4.jpg" alt="Retro Round" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">RETRO ROUND</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens4.jpg" alt="Iris Scanner" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">IRIS SCANNER</span><span class="ticker-cat">AR Lens</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs5.jpg" alt="Carbon Fibre XL" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">CARBON FIBRE XL</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens5.jpg" alt="Solar Flare" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">SOLAR FLARE</span><span class="ticker-cat">Smart Lens</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs6.jpg" alt="Titanium Edge" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">TITANIUM EDGE</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens6.jpg" alt="HUD Pro" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">HUD PRO</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+      <!-- Set B (duplicate for seamless loop) -->
+      <div class="ticker-item">
+        <img src="images copy/specs1.jpg" alt="Aura Frames" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">AURA FRAMES</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens1.jpg" alt="Focus Lens" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">FOCUS LENS</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs2.jpg" alt="Onyx Series" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">ONYX SERIES</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens2.jpg" alt="Bionic Vision" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">BIONIC VISION</span><span class="ticker-cat">Implants</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs3.jpg" alt="Classic Aviator" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">CLASSIC AVIATOR</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens3.jpg" alt="Night Vision" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">NIGHT VISION</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs4.jpg" alt="Retro Round" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">RETRO ROUND</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens4.jpg" alt="Iris Scanner" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">IRIS SCANNER</span><span class="ticker-cat">AR Lens</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs5.jpg" alt="Carbon Fibre XL" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">CARBON FIBRE XL</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens5.jpg" alt="Solar Flare" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">SOLAR FLARE</span><span class="ticker-cat">Smart Lens</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/specs6.jpg" alt="Titanium Edge" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">TITANIUM EDGE</span><span class="ticker-cat">Spectacles</span></div>
+      </div>
+      <div class="ticker-item">
+        <img src="images copy/lens6.jpg" alt="HUD Pro" class="ticker-img">
+        <div class="ticker-text"><span class="ticker-name">HUD PRO</span><span class="ticker-cat">Smart Contact</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT SHOWCASE ===== -->
+  <section class="lp-showcase" id="portfolio">
+    <div class="lp-showcase-header">
+      <h2 class="lp-showcase-title">
+        SELECTED<br>
+        <span>WORKS</span>
+      </h2>
+      <a href="spectacles.html" class="lp-showcase-link">VIEW ALL PRODUCTS →</a>
+    </div>
+
+    <div class="lp-showcase-grid">
+      <!-- Big featured card: Spectacles -->
+      <a href="spectacles.html" class="lp-feat-card">
+        <img src="images copy/specs9.jpg" alt="Spectacles Collection">
+        <div class="lp-feat-card-overlay"></div>
+        <div class="lp-feat-card-body">
+          <div>
+            <div class="lp-feat-card-cat">− Spectacles</div>
+            <div class="lp-feat-card-name">SPECTACLE<br>COLLECTION</div>
+            <div class="lp-feat-card-price">From $120</div>
+          </div>
+          <div class="lp-feat-card-btn">+</div>
+        </div>
+      </a>
+
+      <!-- Mini cards column: Lenses -->
+      <div class="lp-mini-cards">
+        <a href="lenses.html" class="lp-mini-card">
+          <img src="images copy/lens1.jpg" alt="Focus Lens">
+          <div class="lp-mini-card-info">
+            <span class="lp-mini-card-cat">Smart Contact</span>
+            <span class="lp-mini-card-name">FOCUS LENS</span>
+            <span class="lp-mini-card-price">$299.00</span>
+          </div>
+          <div class="lp-mini-card-arrow">→</div>
+        </a>
+        <a href="lenses.html" class="lp-mini-card">
+          <img src="images copy/lens3.jpg" alt="Night Vision">
+          <div class="lp-mini-card-info">
+            <span class="lp-mini-card-cat">AR Lens</span>
+            <span class="lp-mini-card-name">NIGHT VISION</span>
+            <span class="lp-mini-card-price">$450.00</span>
+          </div>
+          <div class="lp-mini-card-arrow">→</div>
+        </a>
+        <a href="lenses.html" class="lp-mini-card">
+          <img src="images copy/lens5.jpg" alt="Solar Flare">
+          <div class="lp-mini-card-info">
+            <span class="lp-mini-card-cat">Smart Lens</span>
+            <span class="lp-mini-card-name">SOLAR FLARE</span>
+            <span class="lp-mini-card-price">$510.00</span>
+          </div>
+          <div class="lp-mini-card-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE DIVIDER ===== -->
+  <div class="lp-marquee">
+    <div class="lp-marquee-track">
+      <span class="lp-marquee-item">PRECISION OPTICS</span>
+      <span class="lp-marquee-item">SMART LENSES</span>
+      <span class="lp-marquee-item">AUGMENTED REALITY</span>
+      <span class="lp-marquee-item">TITANIUM FRAMES</span>
+      <span class="lp-marquee-item">VISIONEASE 2026</span>
+      <span class="lp-marquee-item">BEYOND VISION</span>
+      <span class="lp-marquee-item">PRECISION OPTICS</span>
+      <span class="lp-marquee-item">SMART LENSES</span>
+      <span class="lp-marquee-item">AUGMENTED REALITY</span>
+      <span class="lp-marquee-item">TITANIUM FRAMES</span>
+      <span class="lp-marquee-item">VISIONEASE 2026</span>
+      <span class="lp-marquee-item">BEYOND VISION</span>
+    </div>
+  </div>
+
+  <!-- Featured Asymmetric Section -->
+  <section id="about" class="featured">
+    <div class="feat-left reveal">
+      <div class="cyan-square"></div>
+      <img src="images copy/specs5.jpg" alt="Featured Glasses">
+    </div>
+    <div class="feat-right reveal">
+      <span class="feat-label">CRAFT & INNOVATION</span>
+      <h2 class="feat-title">REDESCOVER SIGHT</h2>
+      <p class="feat-text">Our lenses are meticulously engineered to merge analog tradition with digital augmentation, enhancing every dimension of human vision.</p>
+      <a href="spectacles.html" class="arrow-link">
+        DISCOVER MORE 
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-7-7m7 7l-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Capabilities Section -->
+  <section id="capabilities" class="capabilities">
+    <div class="cap-grid">
+      <div class="cap-left reveal">
+        <span class="cap-label">CAPABILITIES</span>
+        <ul class="cap-list">
+          <li>Optical Engineering</li>
+          <li>Smart Lens UI</li>
+          <li>Ergonomic Design</li>
+          <li>Augmented Reality</li>
+        </ul>
+      </div>
+      <div class="cap-right reveal">
+        <h2 class="cap-title">Building the next phase of human evolution through <i>precision optics</i> and <i>integrated technology</i>.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial">
+    <div class="bg-quote">"</div>
+    <div class="testimo-content reveal">
+      <h2 class="testimo-quote">"VISIONEASE COMPLETELY SHIFTED MY PERSPECTIVE. THE SMART LENSES FEEL LIKE A NATURAL EXTENSION OF MY EYES."</h2>
+      <div class="testimo-bio">
+        <img src="images copy/focus.jpg" alt="Avatar" class="avatar">
+        <span class="testimo-name">ELENA ROSTOVA — VISIONARY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="footer-top reveal">
+      <h2 class="foot-title">LET'S CREATE</h2>
+      <a href="mailto:hello@visionease.com" class="foot-email">hello@visionease.com</a>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">© 2026 VISIONEASE. ALL RIGHTS RESERVED.</div>
+      <div class="legal-links">
+        <a href="#">PRIVACY</a>
+        <a href="#">TERMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="custom-cursor"></div>
+  <script src="script.js"></script>
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // Scroll reveal for lp-feat-card and lp-mini-card
+    const revealEls = document.querySelectorAll('.lp-feat-card, .lp-mini-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
